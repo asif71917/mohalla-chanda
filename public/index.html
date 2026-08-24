@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohalla Chanda</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">₹</div>
+    <div>
+      <h1>Mohalla Chanda</h1>
+      <p>Monthly contribution management</p>
+    </div>
+  </div>
+  <button id="adminBtn" class="outline">Admin Panel</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="pill">Simple • Fast • UPI Ready</span>
+      <h2>Apna chanda online pay karein</h2>
+      <p>Naam/mobile se apna account dekhein, baki check karein aur payment karein.</p>
+    </div>
+  </section>
+
+  <section class="card search-card">
+    <h3>Member Payment</h3>
+    <label>Naam ya mobile number</label>
+    <div class="search-row">
+      <input id="searchInput" placeholder="Jaise: Ramesh ya 98xxxxxx12">
+      <button id="searchBtn">Search</button>
+    </div>
+    <div id="memberResult"></div>
+  </section>
+
+  <section id="adminPanel" class="card hidden">
+    <div class="section-head">
+      <div>
+        <h3>Admin Dashboard</h3>
+        <p>Demo data — database/real UPI ko baad mein connect kiya ja sakta hai.</p>
+      </div>
+      <button id="closeAdmin" class="outline">Close</button>
+    </div>
+    <div class="stats">
+      <div><span>Total Members</span><strong id="totalMembers">0</strong></div>
+      <div><span>This Month Due</span><strong id="totalDue">₹0</strong></div>
+      <div><span>Collected</span><strong id="totalPaid">₹0</strong></div>
+      <div><span>Pending</span><strong id="totalPending">₹0</strong></div>
+    </div>
+
+    <div class="toolbar">
+      <input id="adminSearch" placeholder="Member search...">
+      <button id="addMemberBtn">+ Add Member</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Mobile</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="membersTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature"><b>📱 Member Account</b><span>Har member ka alag payment record.</span></div>
+    <div class="feature"><b>🧾 Baki Carry Forward</b><span>Purana baki automatically total mein judega.</span></div>
+    <div class="feature"><b>💳 UPI Payment</b><span>Real UPI gateway integration ke liye ready structure.</span></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button id="modalClose" class="x">×</button>
+    <h3>Add Member</h3>
+    <input id="newName" placeholder="Member name">
+    <input id="newMobile" placeholder="Mobile number">
+    <input id="newDue" type="number" value="80" placeholder="Monthly amount">
+    <button id="saveMember">Save Member</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
